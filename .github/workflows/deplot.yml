@@ -38,8 +38,8 @@ jobs:
             cp "student_works/$file" "static_site/student_works/$learner_file"
 
             # Rewrite anonymous links in the generated index page
-            search="student-work.php?id=$i"
-            replace="student_works/$learner_file"
+            search="href=\"student-work\\.php?id=$i\""
+            replace="href=\"student_works/$learner_file\""
             sed -i "s|$search|$replace|g" static_site/index.html
 
             i=$((i + 1))
